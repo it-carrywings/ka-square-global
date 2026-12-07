@@ -808,17 +808,6 @@ p { color: var(--ink); }
 
 .page-intro { padding: 2.4rem 0 0.4rem; }
 
-.crumb {
-  display: flex;
-  gap: 0.45rem;
-  align-items: center;
-  color: var(--muted);
-  font-size: 0.92rem;
-  margin-bottom: 0.9rem;
-}
-
-.crumb a { color: var(--blue); font-weight: 600; }
-
 .split {
   display: grid;
   grid-template-columns: 1.35fr 0.8fr;

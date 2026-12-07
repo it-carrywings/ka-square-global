@@ -28,7 +28,14 @@
   });
 
   document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") setMenu(false);
+    if (event.key === "Escape") {
+      if (viewer.open) viewer.close();
+      setMenu(false);
+    }
+    if ((event.key === "Enter" || event.key === " ") && event.target.closest && event.target.closest("main img")) {
+      event.preventDefault();
+      openViewer(event.target.closest("main img"));
+    }
   });
 
   var params = new URLSearchParams(window.location.search);
@@ -145,4 +152,57 @@
   }
 
   applyInterest();
+
+  var viewer = document.createElement("dialog");
+  viewer.className = "viewer";
+  viewer.innerHTML = '<figure><button type="button" class="viewer-close">Close</button><img alt=""><figcaption></figcaption></figure>';
+  document.body.appendChild(viewer);
+  var viewerImg = viewer.querySelector("img");
+  var viewerCap = viewer.querySelector("figcaption");
+
+  function captionFor(img) {
+    var figure = img.closest("figure");
+    if (figure) {
+      var cap = figure.querySelector("figcaption");
+      if (cap && cap.textContent.trim()) return cap.textContent.trim();
+    }
+    var card = img.closest("article, a, li");
+    if (card) {
+      var heading = card.querySelector("h2, h3");
+      var copy = card.querySelector("p");
+      var label = card.querySelector("span");
+      if (heading && copy && !copy.classList.contains("lede")) {
+        return heading.textContent.trim() + ". " + copy.textContent.trim();
+      }
+      if (heading) return heading.textContent.trim();
+      if (label) return label.textContent.trim();
+    }
+    return img.alt || "";
+  }
+
+  function openViewer(img) {
+    if (!img || img.closest(".viewer")) return;
+    viewerImg.src = img.currentSrc || img.src;
+    viewerImg.alt = img.alt || "";
+    viewerCap.textContent = captionFor(img);
+    if (!viewer.open) viewer.showModal();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("main img"), function (img) {
+    img.tabIndex = 0;
+    img.setAttribute("role", "button");
+    img.setAttribute("aria-label", img.alt ? "View larger: " + img.alt : "View larger");
+  });
+
+  document.addEventListener("click", function (event) {
+    var img = event.target.closest && event.target.closest("main img");
+    if (!img || img.closest(".viewer")) return;
+    event.preventDefault();
+    event.stopPropagation();
+    openViewer(img);
+  }, true);
+
+  viewer.addEventListener("click", function (event) {
+    if (event.target === viewer || (event.target.closest && event.target.closest(".viewer-close"))) viewer.close();
+  });
 })();

@@ -515,7 +515,7 @@ p { color: var(--ink); }
   border-radius: var(--radius);
 }
 
-.wide-photo { margin: 0 0 1.5rem; }
+.wide-photo { margin: 0 0 1.5rem; overflow: hidden; border-radius: 18px; }
 
 .wide-photo img {
   width: 100%;
@@ -525,12 +525,12 @@ p { color: var(--ink); }
 }
 
 .service-banner {
-  float: right;
-  width: min(340px, 46%);
-  height: 210px;
+  display: block;
+  width: 100%;
+  height: clamp(180px, 28vw, 260px);
   object-fit: cover;
-  border-radius: 14px;
-  margin: 0 0 1rem 1.25rem;
+  border-radius: 8px;
+  margin: 0.2rem 0 1rem;
 }
 
 .spec-card dl { margin: 0; }
@@ -653,15 +653,29 @@ p { color: var(--ink); }
 }
 
 .solar-line {
+  display: grid;
+  grid-template-columns: minmax(240px, 380px) minmax(0, 1fr);
+  gap: 0;
   margin-top: 1.15rem;
-  padding: 1rem 1.15rem;
   background: var(--white);
   border: 1px solid var(--line);
   border-left: 3px solid var(--green);
+  overflow: hidden;
+  align-items: stretch;
 }
 
+.solar-line img {
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.solar-line > div { padding: 1.05rem 1.2rem 1.15rem; }
+
 .solar-line h3 { margin-bottom: 0.3rem; }
-.solar-line p { margin: 0 0 0.45rem; }
+.solar-line p { margin: 0 0 0.55rem; }
 
 .sector-card { border-top: 4px solid var(--blue); }
 .sector-card:nth-child(2) { border-top-color: var(--green); }
@@ -912,9 +926,10 @@ p { color: var(--ink); }
 
 .detail-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
   margin-top: 1rem;
+  clear: both;
 }
 
 .detail-grid article, .stack-card {
@@ -1078,6 +1093,8 @@ input[aria-invalid="true"], textarea[aria-invalid="true"], select[aria-invalid="
 }
 
 @media (max-width: 860px) {
+  .solar-line { grid-template-columns: 1fr; }
+  .solar-line img { height: 200px; }
   .hero-grid, .pillars, .cards-3, .why-grid, .split, .contact-grid, .cards-2 {
     grid-template-columns: 1fr;
   }
@@ -1122,6 +1139,108 @@ input[aria-invalid="true"], textarea[aria-invalid="true"], select[aria-invalid="
 @media (prefers-reduced-motion: reduce) {
   .site-footer .footer-keywords { overflow: hidden; }
   .site-footer .footer-keywords .is-clone { display: flex !important; }
+}
+
+main img { cursor: zoom-in; }
+
+.photo-row a,
+.link-card.has-shot,
+.sector-card.has-shot,
+.detail-grid article.has-shot,
+.client-case figure,
+.solar-line,
+.wide-photo,
+.service-banner {
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.photo-row img,
+.shot,
+.client-case figure img,
+.solar-line img,
+.wide-photo img {
+  transition: transform 0.4s ease;
+}
+
+.photo-row a:hover,
+.link-card.has-shot:hover,
+.sector-card.has-shot:hover,
+.detail-grid article.has-shot:hover,
+.client-case figure:hover,
+.solar-line:hover,
+.wide-photo:hover,
+.service-banner:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 22px 46px rgba(7, 24, 51, 0.26);
+}
+
+.photo-row a:hover img,
+.has-shot:hover .shot,
+.solar-line:hover img,
+.wide-photo:hover img {
+  transform: scale(1.06);
+}
+
+main img:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.viewer {
+  width: min(1040px, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.viewer::backdrop { background: rgba(7, 18, 40, 0.88); }
+
+.viewer figure {
+  position: relative;
+  margin: 0;
+  background: #071833;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+}
+
+.viewer img {
+  display: block;
+  width: 100%;
+  max-height: min(82vh, 760px);
+  object-fit: contain;
+  background: #071833;
+  cursor: default;
+}
+
+.viewer figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 3.4rem 1.2rem 1.05rem;
+  color: #fff;
+  font-size: 1.02rem;
+  line-height: 1.45;
+  background: linear-gradient(transparent, rgba(7, 18, 40, 0.94));
+}
+
+.viewer-close {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  z-index: 2;
+  border: 0;
+  background: #fff;
+  color: #102033;
+  font: inherit;
+  font-weight: 700;
+  padding: 0.4rem 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
 }
 
 @media print {
